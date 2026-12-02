@@ -13,7 +13,7 @@ My long-term goal is to develop generalizable assistive robots that can perform 
 ---
 
 ## News
-
+* **[2026.12]** Released my sole-authored preprint, *"Lifted Bellman Linear Programming over Action Chunks for Steering VLA Policies"*, on arXiv.
 * **[2026.11]** Released our preprint, *"An Augmented Lagrangian Approach to Lifted Bellman Linear Programming"*, on arXiv.
 * **[2026.09]** Released our preprint, *"Lifted Bellman Linear Programming for Offline Reinforcement Learning"*, on arXiv.
 * **[2026.08]** Joined **NAVER LABS** as an AI Robotics Engineer (formerly at Hyundai Motor Company).
@@ -25,19 +25,39 @@ My long-term goal is to develop generalizable assistive robots that can perform 
 ## Publications
 (*: equal contribution)
 
+<!-- CAL-LBLP -->
+<div class="paper-box">
+<div style="display: flex; align-items: center; gap: 20px;">
+
+  <div style="width: 250px; min-width: 150px;">
+    <img src="./assets/img/paper-thumbnail/CAL-LBLP.png"
+         style="width: 250px; height: 150px; object-fit: contain; margin: 0;">
+  </div>
+
+  <div style="flex: 1;" markdown="1">
+
+**Lifted Bellman Linear Programming over Action Chunks for Steering VLA Policies** <br>
+**Jongchan Park**
+[Paper](https://arxiv.org/abs/2611.39337)
+
+  </div>
+</div>
+</div>
+
 <!-- 1. ICML 2027 -->
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 150px; min-width: 150px;">
+  <div style="width: 250px; min-width: 150px;">
     <img src="./assets/img/paper-thumbnail/ICML2027.gif"
-         style="width: 150px; height: 110px; object-fit: contain; margin: 0;">
+         style="width: 250px; height: 150px; object-fit: contain; margin: 0;">
   </div>
 
   <div style="flex: 1;" markdown="1">
 
 **An Augmented Lagrangian Approach to Lifted Bellman Linear Programming** <br>
 **Jongchan Park**, Hyukjun Yang\*, Narim Jeong\*, Donghwan Lee
+[Paper](https://arxiv.org/abs/2611.14183)
 
   </div>
 </div>
@@ -83,9 +103,9 @@ Hyukjun Yang, **Jongchan Park**\*, Narim Jeong\*, Donghwan Lee <br>
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 150px; min-width: 150px;">
+  <div style="width: 250px; min-width: 150px;">
     <img src="./assets/img/paper-thumbnail/NeurIPS2025.jpg"
-         style="width: 150px; height: 110px; object-fit: contain; margin: 0;">
+         style="width: 250px; height: 150px; object-fit: contain; margin: 0;">
   </div>
 
   <div style="flex: 1;" markdown="1">
