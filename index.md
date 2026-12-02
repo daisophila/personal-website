@@ -38,6 +38,7 @@ My long-term goal is to develop generalizable assistive robots that can perform 
 
 **Lifted Bellman Linear Programming over Action Chunks for Steering VLA Policies** <br>
 **Jongchan Park** <br>
+*Preprint* <br>
 [Paper](https://arxiv.org/abs/2611.39337)
 
   </div>
@@ -57,6 +58,7 @@ My long-term goal is to develop generalizable assistive robots that can perform 
 
 **An Augmented Lagrangian Approach to Lifted Bellman Linear Programming** <br>
 **Jongchan Park**, Hyukjun Yang\*, Narim Jeong\*, Donghwan Lee <br>
+*Preprint* <br>
 [Paper](https://arxiv.org/abs/2611.14183)
 
   </div>
