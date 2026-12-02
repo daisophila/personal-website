@@ -4,11 +4,11 @@ layout: homepage
 
 ## About Me
 
-I am an AI Robotics Engineer at NAVER LABS, working on robot learning, reinforcement learning (RL), and vision-language-action (VLA) models.
+I am an AI Robotics Engineer at NAVER LABS, working on robot learning, reinforcement learning (RL), vision-language-action (VLA) models, and data flywheels.
 
-My research focuses on developing generalizable and data-efficient robot learning methods that leverage heterogeneous data across diverse physical embodiments. In In particular, I investigate data-efficient learning in both VLA models and reinforcement learning, exploring hierarchical architectures that leverage cross-embodiment data for generalizable high-level representations while learning embodiment-specific low-level policies. My experience includes developing RL-based controllers validated on real vehicles at Hyundai Motor Company and VLA models for real-world robots at NAVER LABS.
+My research focuses on robots that keep improving from their own experience. I study scaled critics that learn from multi-task, cross-embodiment data and how to distill them into VLAs, so that deployed robots improve from both their successes and their failures rather than from demonstrations alone. I am also interested in canonical state–action spaces and hierarchical VLAs. Since each robot mainly performs different tasks, its data carries different knowledge; a shared state–action space lets one model extract as much of this knowledge as possible and learn more general intelligence. Previously, I developed RL-based controllers validated on real vehicles at Hyundai Motor Company; at NAVER LABS, I now develop VLA models and critics for real-world robots.
 
-My long-term goal is to develop generalizable assistive robots that can perform complex, long-horizon tasks to support patients and older adults, leveraging humanoid whole-body control and dexterous manipulation.
+My long-term goal is to build assistive humanoid robots that support older adults and patients in delicate, long-horizon tasks.
 
 ---
 
