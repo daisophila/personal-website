@@ -125,7 +125,9 @@ Hyukjun Yang, **Jongchan Park**\*, Narim Jeong\*, Donghwan Lee <br>
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 250px; min-width: 200px; height: 200px;">
+  <div style="width: 250px; min-width: 200px;">
+    <img src="./assets/img/paper-thumbnail/IEEE2025.jpg"
+         style="width: 250px; height: 200px; object-fit: contain; margin: 0;">
   </div>
 
   <div style="flex: 1;" markdown="1">
