@@ -29,9 +29,9 @@ My long-term goal is to develop generalizable assistive robots that can perform 
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 275px; min-width: 200px;">
+  <div style="width: 250px; min-width: 200px;">
     <img src="./assets/img/paper-thumbnail/CAL-LBLP.png"
-         style="width: 275px; height: 200px; object-fit: contain; margin: 0;">
+         style="width: 250px; height: 200px; object-fit: contain; margin: 0;">
   </div>
 
   <div style="flex: 1;" markdown="1">
@@ -49,9 +49,9 @@ My long-term goal is to develop generalizable assistive robots that can perform 
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 275px; min-width: 200px;">
+  <div style="width: 250px; min-width: 200px;">
     <img src="./assets/img/paper-thumbnail/ICML2027.gif"
-         style="width: 275px; height: 200px; object-fit: contain; margin: 0;">
+         style="width: 250px; height: 200px; object-fit: contain; margin: 0;">
   </div>
 
   <div style="flex: 1;" markdown="1">
@@ -69,7 +69,7 @@ My long-term goal is to develop generalizable assistive robots that can perform 
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 275px; min-width: 200px; height: 200px;">
+  <div style="width: 250px; min-width: 200px; height: 200px;">
   </div>
 
   <div style="flex: 1;" markdown="1">
@@ -87,7 +87,7 @@ Hyukjun Yang, **Jongchan Park**\*, Narim Jeong\*, Donghwan Lee <br>
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 275px; min-width: 200px; height: 200px;">
+  <div style="width: 250px; min-width: 200px; height: 200px;">
   </div>
 
   <div style="flex: 1;" markdown="1">
@@ -105,9 +105,9 @@ Hyukjun Yang, **Jongchan Park**\*, Narim Jeong\*, Donghwan Lee <br>
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 275px; min-width: 200px;">
+  <div style="width: 250px; min-width: 200px;">
     <img src="./assets/img/paper-thumbnail/NeurIPS2025.jpg"
-         style="width: 275px; height: 200px; object-fit: contain; margin: 0;">
+         style="width: 250px; height: 200px; object-fit: contain; margin: 0;">
   </div>
 
   <div style="flex: 1;" markdown="1">
@@ -125,7 +125,7 @@ Hyukjun Yang, **Jongchan Park**\*, Narim Jeong\*, Donghwan Lee <br>
 <div class="paper-box">
 <div style="display: flex; align-items: center; gap: 20px;">
 
-  <div style="width: 275px; min-width: 200px; height: 200px;">
+  <div style="width: 250px; min-width: 200px; height: 200px;">
   </div>
 
   <div style="flex: 1;" markdown="1">
