@@ -131,7 +131,8 @@ Hyukjun Yang, **Jongchan Park**\*, Narim Jeong\*, Donghwan Lee <br>
   <div style="flex: 1;" markdown="1">
 
 **Power consumption optimization of GPU server with offline reinforcement learning** <br>
-Heechan Chung, Yeeun Im, **Jongchan Park**, Taeho Lee, Tae-Young Kim, Hyungjun Kim, Donghwan Lee <br>
+Heechan Chung, Yeeun Im, **Jongchan Park**, Taeho Lee, <br>
+Tae-Young Kim, Hyungjun Kim, Donghwan Lee <br>
 *IEEE Access*, 2025 <br>
 [Paper](https://ieeexplore.ieee.org/abstract/document/11003853/)
 
