@@ -131,7 +131,7 @@ def build_home():
     works = []
     for w in work:
         if w.get("video"):
-            media = (f'<div class="work-media"><video autoplay muted loop playsinline preload="metadata"'
+            media = (f'<div class="work-media"><video data-inview muted loop playsinline controls preload="none"'
                      + (f' poster="{e(w["poster"])}"' if w.get("poster") else "")
                      + f' aria-label="{e(w["title"])}"><source src="{e(w["video"])}" type="video/mp4"></video></div>')
         elif w.get("poster"):
