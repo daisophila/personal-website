@@ -28,12 +28,12 @@
       "text": "Critics learned from multi-task, cross-embodiment data and distilled into VLAs."
     },
     {
-      "title": "Data flywheels",
-      "text": "Robots that keep improving from deployment, from successes and failures alike."
-    },
-    {
       "title": "Canonical state–action spaces",
       "text": "A shared space to learn from every robot's data, for hierarchical VLAs and scaled critics."
+    },
+    {
+      "title": "Data flywheels",
+      "text": "Robots that keep improving from deployment, from successes and failures alike."
     }
   ],
   "news": [
