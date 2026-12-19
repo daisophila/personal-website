@@ -183,7 +183,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 /* ---------- project page ---------- */
 .proj-hero { padding: 56px 0 28px; }
 .back { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: .92rem; margin-bottom: 26px; }
-.proj-hero h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); font-weight: 800; margin: 14px 0 18px; }
+.proj-hero h1 { font-size: clamp(1.6rem, 3.8vw, 2.5rem); font-weight: 800; margin: 14px 0 18px; }
 .proj-hero .authors { font-size: 1.04rem; }
 .proj-hero .note { font-size: .85rem; color: var(--muted); }
 .proj-hero .plinks { margin-top: 20px; }
