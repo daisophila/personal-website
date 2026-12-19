@@ -57,7 +57,7 @@ def head(title, desc, base, path="", image=None):
 
 
 def nav(base, home):
-    sections = [("about", "About Me"), ("research", "Research"), ("work", "Selected Work"), ("news", "News"),
+    sections = [("about", "About Me"), ("research", "Research"), ("news", "News"), ("work", "Selected Work"),
                 ("publications", "Publications"), ("experience", "Experience")]
     items = "".join(f'<li><a href="#{i}">{l}</a></li>' for i, l in sections) if home else \
         f'<li><a href="{base}#publications">Publications</a></li><li><a href="{base}">Home</a></li>'
@@ -194,12 +194,12 @@ def build_home():
 <section class="block" id="research"><div class="sec-head reveal"><span class="num">02</span><h2>Research Interests</h2></div>
 <div class="cards">{cards}</div></section>
 
-<section class="block" id="work"><div class="sec-head reveal"><span class="num">03</span><h2>Selected Work</h2></div>
-<div class="works">{"".join(works)}</div></section>
-
-<section class="block" id="news"><div class="sec-head reveal"><span class="num">04</span><h2>News</h2></div>
+<section class="block" id="news"><div class="sec-head reveal"><span class="num">03</span><h2>News</h2></div>
 <ul class="news collapsed reveal">{news}</ul>
 <button class="chip more-btn" type="button">Show all news</button></section>
+
+<section class="block" id="work"><div class="sec-head reveal"><span class="num">04</span><h2>Selected Work</h2></div>
+<div class="works">{"".join(works)}</div></section>
 
 <section class="block" id="publications"><div class="sec-head reveal"><span class="num">05</span><h2>Publications</h2></div>
 <div class="filters reveal" role="group" aria-label="Filter publications">{filters}</div>
