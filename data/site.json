@@ -20,12 +20,8 @@
   ],
   "research": [
     {
-      "title": "Hierarchical VLAs",
-      "text": "Separating high-level reasoning from low-level control for long-horizon tasks."
-    },
-    {
-      "title": "Agentic robotics",
-      "text": "Robots that plan, reason, and act autonomously toward open-ended goals."
+      "title": "Hierarchical VLAs and Agentic robotics",
+      "text": "Separating high-level reasoning from low-level control so robots can plan and act autonomously over long-horizon tasks."
     },
     {
       "title": "Scaled critics",
