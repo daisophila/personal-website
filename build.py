@@ -165,7 +165,7 @@ def build_home():
     <div>
       <div class="eyebrow">{e(site['role'])} · {e(site['affiliation'])}</div>
       <h1>{e(site['name'])}</h1>
-      <p class="tagline">I want to build robots that <b>help people</b>.</p>
+      <p class="tagline"><span class="q" aria-hidden="true">“</span>I want to build robots that <b>help people</b>.<span class="q" aria-hidden="true">”</span></p>
       <p class="affil">Robot learning · RL · VLA models · Data flywheels</p>
       <div class="socials">{socials}</div>
     </div>
