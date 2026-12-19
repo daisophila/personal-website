@@ -33,7 +33,7 @@
     },
     {
       "title": "Canonical state–action spaces",
-      "text": "A shared space so one model can learn from every robot's data."
+      "text": "A shared space to learn from every robot's data, for hierarchical VLAs and scaled critics."
     }
   ],
   "news": [
