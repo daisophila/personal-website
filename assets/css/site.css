@@ -236,3 +236,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
   .work.no-more .work-more { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .more, .work-more, .pub, .work { transition: none; } }
+
+/* prose sections sit inset, aligned with the section title (cards stay full width) */
+#about .lead, #news .news, #news .more-btn, #experience .two-col { margin-left: var(--indent, 31px); }
+#experience .two-col { max-width: 760px; }
+@media (max-width: 720px) { :root { --indent: 0px; } }
