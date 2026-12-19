@@ -55,7 +55,7 @@ def head(title, desc, base, path="", image=None):
 
 
 def nav(base, home):
-    sections = [("about", "About"), ("research", "Research"), ("news", "News"),
+    sections = [("about", "About Me"), ("research", "Research"), ("news", "News"),
                 ("publications", "Publications"), ("experience", "Experience")]
     items = "".join(f'<li><a href="#{i}">{l}</a></li>' for i, l in sections) if home else \
         f'<li><a href="{base}#publications">Publications</a></li><li><a href="{base}">Home</a></li>'
@@ -174,7 +174,7 @@ def build_home():
 </section>
 
 <div class="wrap">
-<section class="block" id="about"><div class="sec-head reveal"><span class="num">01</span><h2>About</h2></div>
+<section class="block" id="about"><div class="sec-head reveal"><span class="num">01</span><h2>About Me</h2></div>
 <div class="lead reveal">{about}</div></section>
 
 <section class="block" id="research"><div class="sec-head reveal"><span class="num">02</span><h2>Research</h2></div>
