@@ -151,7 +151,7 @@ def build_home():
         f'<div class="sub">{e(x["title"])} · {e(x["unit"])}</div></li>' for x in site["experience"])
     edu = "".join(
         f'<li class="reveal"><div class="when">{e(x["period"])}</div><div class="what">{e(x["org"])}</div><div class="sub">{e(x["title"])}</div>'
-        f'<ul>{"".join((f"<li class=\"hl\">{e(n)}</li>" if n.startswith("Distinction") else f"<li>{e(n)}</li>") for n in x["notes"])}</ul></li>' for x in site["education"])
+        f'<ul>{"".join(f"<li>{e(n)}</li>" for n in x["notes"])}</ul></li>' for x in site["education"])
     honors = "".join(f'<li><span class="y">{e(h["year"])}</span><span>{e(h["title"])}</span></li>' for h in site["honors"])
     svc = "".join(f'<dt>{e(s["label"])}</dt>' + "".join(f"<dd>{e(i)}</dd>" for i in s["items"]) for s in site["services"])
 
