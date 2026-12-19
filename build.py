@@ -168,7 +168,7 @@ def build_home():
     pubs = []
     for p in papers:
         eq = '<div class="authors" style="margin:-4px 0 8px;font-size:.8rem">* equal contribution</div>' if has_equal(p) else ""
-        pubs.append(f"""<article class="pub reveal" data-type="{e(p['type'])}">
+        pubs.append(f"""<article class="pub reveal{"" if p.get("thumb") else " no-big"}" data-type="{e(p['type'])}">
   <a href="projects/{e(p['slug'])}/" aria-label="Project page: {e(p['title'])}" tabindex="-1">{thumb(p, '')}</a>
   <div>
     <h3><a href="projects/{e(p['slug'])}/">{e(p['title'])}</a></h3>

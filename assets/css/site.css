@@ -214,19 +214,25 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 }
 @media print { .nav, .theme-toggle, .filters { display: none !important; } .reveal { opacity: 1; transform: none; } }
 
-/* hover-to-expand cards (desktop with a pointer only; touch and narrow screens keep the stacked layout) */
+/* hover-to-expand cards (desktop with a pointer only; touch and narrow screens keep the stacked layout).
+   Collapsed: one row, small thumbnail left + text right. Hovered: the large media opens on top, text only below. */
 .more { display: none; }
 @media (hover: hover) and (min-width: 721px) {
-  .pub { gap: 0 24px; align-content: start; }
-  .more, .work-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; grid-column: 1 / -1; order: 0; }
+  .pub, .work { column-gap: 0; row-gap: 0; transition: transform .2s, box-shadow .2s, border-color .2s, grid-template-columns .4s ease; }
+  .pub { grid-template-columns: 240px minmax(0, 1fr); align-content: start; }
+  .work { grid-template-columns: 260px minmax(0, 1fr); align-items: center; }
+  .pub > a, .work-thumb { grid-row: 2; grid-column: 1; min-width: 0; overflow: hidden; margin-right: 24px; transition: opacity .3s ease, margin .4s ease; }
+  .pub > div:not(.more), .work-body { grid-row: 2; grid-column: 2; min-width: 0; padding: 0; }
+  .more, .work-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; grid-row: 1; grid-column: 1 / -1; order: 0; }
   .more-in { overflow: hidden; min-height: 0; }
+  .pub:not(.no-big):hover, .pub:not(.no-big):focus-within { grid-template-columns: 0 minmax(0, 1fr); }
+  .work:not(.no-more):hover, .work:not(.no-more):focus-within { grid-template-columns: 0 minmax(0, 1fr); }
+  .pub:not(.no-big):hover > a, .pub:not(.no-big):focus-within > a,
+  .work:not(.no-more):hover .work-thumb, .work:not(.no-more):focus-within .work-thumb { opacity: 0; margin-right: 0; }
   .pub:hover .more, .pub:focus-within .more, .work:hover .work-more, .work:focus-within .work-more { grid-template-rows: 1fr; }
-  .more .big { display: block; margin: 18px auto 0; max-width: 100%; width: auto; max-height: 440px; height: auto; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
-  .work { grid-template-columns: 260px minmax(0, 1fr); gap: 0 24px; align-items: center; }
+  .more .big { display: block; margin: 0 auto 18px; max-width: 100%; width: auto; max-height: 440px; height: auto; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+  .work-more .work-media { margin-bottom: 18px; }
   .work-thumb { display: block; }
-  .work-more .more-in { padding-top: 0; }
-  .work-more .work-media { margin-top: 18px; }
   .work.no-more .work-more { display: none; }
-  .work-body { padding: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .more, .work-more { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .more, .work-more, .pub, .work { transition: none; } }
