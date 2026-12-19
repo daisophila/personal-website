@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 site = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))
 papers = json.loads((ROOT / "data/papers.json").read_text(encoding="utf-8"))
+work = json.loads((ROOT / "data/work.json").read_text(encoding="utf-8"))
 
 ICON = {
     "scholar": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l4 2.2v6.1c0 .4.2.8.5 1 1.6 1.3 3.9 2.7 6.5 2.7s4.900-1.400 6.500-2.700c.3-.2.500-.6.500-1v-6.100l2-1.100V17h2V9L12 3Zm0 15.500c-1.800 0-3.600-1-5-2.100v-4.100l5 2.700 5-2.700v4.100c-1.400 1.100-3.200 2.100-5 2.100Z"/></svg>',
@@ -56,7 +57,7 @@ def head(title, desc, base, path="", image=None):
 
 
 def nav(base, home):
-    sections = [("about", "About Me"), ("research", "Research"), ("news", "News"),
+    sections = [("about", "About Me"), ("research", "Research"), ("work", "Selected Work"), ("news", "News"),
                 ("publications", "Publications"), ("experience", "Experience")]
     items = "".join(f'<li><a href="#{i}">{l}</a></li>' for i, l in sections) if home else \
         f'<li><a href="{base}#publications">Publications</a></li><li><a href="{base}">Home</a></li>'
@@ -127,6 +128,19 @@ def build_home():
     about = "".join(f"<p>{e(t)}</p>" for t in site["about"])
     cards = "".join(
         f'<div class="card reveal"><h3>{e(c["title"])}</h3><p>{e(c["text"])}</p></div>' for c in site["research"])
+    works = []
+    for w in work:
+        if w.get("video"):
+            media = (f'<div class="work-media"><video autoplay muted loop playsinline preload="metadata"'
+                     + (f' poster="{e(w["poster"])}"' if w.get("poster") else "")
+                     + f' aria-label="{e(w["title"])}"><source src="{e(w["video"])}" type="video/mp4"></video></div>')
+        elif w.get("poster"):
+            media = f'<div class="work-media"><img src="{e(w["poster"])}" alt="{e(w["title"])}" loading="lazy"></div>'
+        else:
+            media = f'<div class="work-media ph" aria-hidden="true"><span>{e(w["title"])}</span></div>'
+        tags = "".join(f'<span class="badge">{e(t)}</span>' for t in w.get("tags", []))
+        works.append(f'<article class="work reveal">{media}<div class="work-body"><h3>{e(w["title"])}</h3>'
+                     f'<p>{e(w["text"])}</p><div class="tagrow">{tags}</div></div></article>')
     news = "".join(f'<li><time>{e(n["date"])}</time>{n["html"]}</li>' for n in site["news"])
 
     types = sorted({p["type"] for p in papers})
@@ -180,15 +194,18 @@ def build_home():
 <section class="block" id="research"><div class="sec-head reveal"><span class="num">02</span><h2>Research Interests</h2></div>
 <div class="cards">{cards}</div></section>
 
-<section class="block" id="news"><div class="sec-head reveal"><span class="num">03</span><h2>News</h2></div>
+<section class="block" id="work"><div class="sec-head reveal"><span class="num">03</span><h2>Selected Work</h2></div>
+<div class="works">{"".join(works)}</div></section>
+
+<section class="block" id="news"><div class="sec-head reveal"><span class="num">04</span><h2>News</h2></div>
 <ul class="news collapsed reveal">{news}</ul>
 <button class="chip more-btn" type="button">Show all news</button></section>
 
-<section class="block" id="publications"><div class="sec-head reveal"><span class="num">04</span><h2>Publications</h2></div>
+<section class="block" id="publications"><div class="sec-head reveal"><span class="num">05</span><h2>Publications</h2></div>
 <div class="filters reveal" role="group" aria-label="Filter publications">{filters}</div>
 <div class="pubs">{"".join(pubs)}</div></section>
 
-<section class="block" id="experience"><div class="sec-head reveal"><span class="num">05</span><h2>Experience &amp; Education</h2></div>
+<section class="block" id="experience"><div class="sec-head reveal"><span class="num">06</span><h2>Experience &amp; Education</h2></div>
 <div class="two-col">
   <div><h3 class="sub-h">Work</h3><ul class="tl">{exp}</ul><h3 class="sub-h">Education</h3><ul class="tl">{edu}</ul></div>
   <div><h3 class="sub-h">Honors &amp; Awards</h3><ul class="honors">{honors}</ul>
