@@ -20,6 +20,14 @@
   ],
   "research": [
     {
+      "title": "Hierarchical VLAs",
+      "text": "Separating high-level reasoning from low-level control for long-horizon tasks."
+    },
+    {
+      "title": "Agentic robotics",
+      "text": "Robots that plan, reason, and act autonomously toward open-ended goals."
+    },
+    {
       "title": "Scaled critics",
       "text": "Critics learned from multi-task, cross-embodiment data and distilled into VLAs."
     },
@@ -30,10 +38,6 @@
     {
       "title": "Canonical state–action spaces",
       "text": "A shared space so one model can learn from every robot's data."
-    },
-    {
-      "title": "Hierarchical VLAs",
-      "text": "Separating high-level reasoning from low-level control for long-horizon tasks."
     }
   ],
   "news": [

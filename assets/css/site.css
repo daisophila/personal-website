@@ -105,6 +105,7 @@ section.block { padding: 84px 0 12px; }
 .card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 70%); opacity: 0; transition: opacity .25s; pointer-events: none; }
 .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent); }
 .card:hover::after { opacity: 1; }
+.cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .card h3 { font-size: 1.02rem; margin-bottom: 4px; }
 .card p { color: var(--muted); font-size: .95rem; margin: 0; }
 
