@@ -237,7 +237,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 @media (prefers-reduced-motion: reduce) { .more, .work-more, .pub, .work { transition: none; } }
 
 /* prose sections sit inset, aligned with the section title (cards stay full width) */
-#about .lead, #news .news, #news .more-btn, #experience .two-col { margin-left: var(--indent, 24px); }
+#about .lead, #news .news, #news .more-btn { margin-left: var(--indent, 24px); }
 #experience .two-col { max-width: 760px; }
 #experience .tl, #experience .honors, #experience .svc { padding-left: var(--indent2, 24px); }
 @media (max-width: 720px) { :root { --indent: 0px; --indent2: 14px; } }
