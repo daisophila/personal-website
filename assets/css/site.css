@@ -238,6 +238,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 
 /* prose sections sit inset, aligned with the section title (cards stay full width) */
 #about .lead, #news .news, #news .more-btn { margin-left: var(--indent, 24px); }
-#experience .two-col { max-width: 760px; }
-#experience .tl, #experience .honors, #experience .svc { padding-left: var(--indent2, 24px); }
+#about .lead, #news .news { margin-right: var(--indent, 24px); }
+#about .lead p, #news .news li { text-align: justify; text-justify: inter-word; hyphens: auto; }
+#experience .two-col { max-width: none; }
+#experience .tl, #experience .honors, #experience .svc { padding-left: var(--indent2, 24px); padding-right: var(--indent2, 24px); }
 @media (max-width: 720px) { :root { --indent: 0px; --indent2: 14px; } }
