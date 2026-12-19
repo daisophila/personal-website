@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power consumption optimization of GPU server with offline reinforcement learning | Jongchan Park</title>
-<meta name="description" content="Power consumption optimization of GPU server with offline reinforcement learning — IEEE Access, 2025. Jongchan Park.">
+<meta name="description" content="An offline RL agent trained only on logged server data sets GPU clock and fan speed on an NVIDIA L40S, cutting power by 3.62% while also running 1.51% faster.">
 <link rel="canonical" href="https://daisophila.github.io/projects/gpu-server-power-offline-rl/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Power consumption optimization of GPU server with offline reinforcement learning | Jongchan Park">
-<meta property="og:description" content="Power consumption optimization of GPU server with offline reinforcement learning — IEEE Access, 2025. Jongchan Park.">
+<meta property="og:description" content="An offline RL agent trained only on logged server data sets GPU clock and fan speed on an NVIDIA L40S, cutting power by 3.62% while also running 1.51% faster.">
 <meta property="og:url" content="https://daisophila.github.io/projects/gpu-server-power-offline-rl/">
 <meta property="og:image" content="https://daisophila.github.io/assets/img/paper-thumbnail/IEEE2025.jpg">
 <meta name="twitter:card" content="summary">
@@ -34,8 +34,29 @@
 </div>
 <div class="media"><img src="../../assets/img/paper-thumbnail/IEEE2025.jpg" alt="Teaser figure for Power consumption optimization of GPU server with offline reinforcement learning" loading="lazy"></div>
 <div class="proj-body">
+  <div class="callout"><b>TL;DR</b>An offline RL agent trained only on logged server data sets GPU clock and fan speed on an NVIDIA L40S, cutting power by 3.62% while also running 1.51% faster.</div>
   
-  
+  <section class="psec"><h2>Problem</h2>
+<p>GPU server power is a trade-off between knobs that pull in opposite directions. A lower core clock saves power (<i>P</i> ∝ <i>f</i><sup>3</sup>) but slows the job, and faster fans cool the GPU but draw extra power.</p>
+<p>Prior DVFS and RL controllers mostly minimized power alone, often on older GPUs, and online RL on a live server is costly and disruptive.</p>
+</section>
+<section class="psec"><h2>Key idea</h2>
+<p>Learn the controller <b>offline</b> from server logs: a 12-D state (utilization, memory, temperature, clocks, system power, 4 fan speeds) drives a 2-D action (GPU clock 210–2520 MHz, minimum fan speed). Reward = −living reward − α·power, so the agent cannot win by simply crawling.</p>
+<figure class="fig"><div class="fig-img"><img src="../../assets/img/projects/gpu-server-power-offline-rl/overview.png" alt="Pipeline: GPU server logs to database, pretrain Q-network, then train TD3+BC" loading="lazy"></div><figcaption>Pipeline: log ~820k steps (10 days) of server state, pretrain a shared Q-network, then train TD3+BC on the frozen dataset. (Fig. 1 of the paper)</figcaption></figure>
+<ul><li><b>TD3+BC</b>: simple, cheap offline RL; the actor runs in 0.15 ms per step on one CPU core.</li><li><b>Interval fan control (IFC)</b>: change the fan setting only when the policy's target differs by more than 10, since fans act slowly.</li><li><b>Q-network pretraining (PT)</b>: a shared Q-network first learns transition dynamics, then value.</li></ul>
+<figure class="fig"><div class="fig-img"><img src="../../assets/img/projects/gpu-server-power-offline-rl/workloads.png" alt="Matrix-size patterns over steps for 13 synthetic tasks in four groups" loading="lazy"></div><figcaption>13 unseen synthetic test workloads (matrix-multiply size N over time): cyclic large/small N, constant N, slight oscillation. (Fig. 3 of the paper)</figcaption></figure>
+</section>
+<section class="psec"><h2>Results</h2>
+<h3>Main benchmark</h3>
+<figure class="fig"><div class="fig-img"><img src="../../assets/img/projects/gpu-server-power-offline-rl/synthetic-per-task.png" alt="Per-task bars: power reduced on all 13 tasks, execution time reduced on 11" loading="lazy"></div><figcaption>Ours vs. the default GPU server control on each synthetic task: lower power on all 13, shorter execution time on 11. (Tables 2–3 of the paper, redrawn)</figcaption></figure>
+<figure class="tbl"><div class="tscroll"><table><thead><tr><th>Model</th><th>bs 16</th><th>bs 32</th><th>bs 48</th><th>bs 64</th></tr></thead><tbody><tr><td>TD3+BC w/o LR</td><td>−3.71 / +2.48</td><td>−6.28 / +1.04</td><td>−5.24 / +1.77</td><td>−6.25 / +1.39</td></tr><tr><td>TD3+BC</td><td>−6.79 / +2.95</td><td>−4.15 / +1.55</td><td>−5.04 / +1.59</td><td>−4.77 / +1.05</td></tr><tr><td>TD3+BC + IFC</td><td>−6.31 / +2.15</td><td>−5.36 / +1.21</td><td><b>−5.64 / +1.34</b></td><td>−5.84 / <b>+0.82</b></td></tr><tr class=hl><td>Ours (+ IFC + PT)</td><td><b>−7.81 / +1.61</b></td><td><b>−6.35 / +0.97</b></td><td>−5.21 / +1.41</td><td><b>−6.22</b> / +1.08</td></tr></tbody></table></div><div class="tnote">Lower is better for both. Mean for ours: −6.40% power, +1.27% time.</div><figcaption>LLaMA-2 7B fine-tuning on the L40S, Δpower / Δtime (%) vs. default control, per batch size. (Table 4 of the paper)</figcaption></figure>
+<figure class="fig narrow"><div class="fig-img"><img src="../../assets/img/projects/gpu-server-power-offline-rl/llama-trace.png" alt="Power traces: baseline 472 W, ours 440 W, baseline 470 W; step time 12.3 s, 12.7 s, 12.4 s" loading="lazy"></div><figcaption>Live LLaMA-2 run (bs 64), switching baseline → ours → baseline: system power 472 → 440 W, GPU power 301 → 280 W, step time 12.3 → 12.7 s. (Fig. 5 of the paper)</figcaption></figure>
+<h3>Does it fix the problem?</h3>
+<p>A power-only controller would trade speed for watts. Ours lands in the “less power <i>and</i> faster” quadrant on 11 of 13 synthetic tasks.</p>
+<figure class="fig narrow"><div class="fig-img"><img src="../../assets/img/projects/gpu-server-power-offline-rl/tradeoff-scatter.png" alt="Scatter of execution-time change vs power change; ours concentrated in the lower-left quadrant" loading="lazy"></div><figcaption>Every (task, model) pair as Δpower vs. Δtime; lower-left beats the baseline on both. (Tables 2–3 of the paper, redrawn)</figcaption></figure>
+<figure class="fig"><div class="fig-img"><img src="../../assets/img/projects/gpu-server-power-offline-rl/ablation.png" alt="Mean power and time change for four model variants on synthetic and LLaMA-2 tasks" loading="lazy"></div><figcaption>Ablation, averaged: IFC and PT each add power savings; the full model is best on both power and time for synthetic tasks, and saves the most power with the smallest slowdown on LLaMA-2. (Means of Tables 2–4 of the paper)</figcaption></figure>
+<figure class="fig"><div class="fig-img"><img src="../../assets/img/projects/gpu-server-power-offline-rl/learning-curve.png" alt="Execution time, power and return relative to baseline over 1M training steps" loading="lazy"></div><figcaption>Online evaluation during offline training (LLaMA-2, bs 64): power falls to −6.95% while return rises +6.00%. (Fig. 4 of the paper)</figcaption></figure>
+</section>
   <h2>Topics</h2><p><span class="badge">Offline RL</span> <span class="badge">Systems</span> </p>
   <h2>BibTeX</h2>
   <div class="bib"><button type="button">Copy</button><pre>@article{chung2025gpu,
