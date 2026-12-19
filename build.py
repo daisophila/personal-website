@@ -177,8 +177,7 @@ def build_home():
 <section class="block" id="about"><div class="sec-head reveal"><span class="num">01</span><h2>About Me</h2></div>
 <div class="lead reveal">{about}</div></section>
 
-<section class="block" id="research"><div class="sec-head reveal"><span class="num">02</span><h2>Research</h2></div>
-<p class="lead reveal">I study robots that keep improving from their own experience, learning from successes and failures rather than from demonstrations alone.</p>
+<section class="block" id="research"><div class="sec-head reveal"><span class="num">02</span><h2>Research Interests</h2></div>
 <div class="cards">{cards}</div></section>
 
 <section class="block" id="news"><div class="sec-head reveal"><span class="num">03</span><h2>News</h2></div>
