@@ -21,6 +21,7 @@ ICON = {
     "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     "paper": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>',
     "code": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+    "ext": '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
     "moon": '<svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800Z"/></svg>',
     "sun": '<svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>',
 }
@@ -147,7 +148,7 @@ def build_home():
 </article>""")
 
     exp = "".join(
-        f'<li class="reveal"><div class="when">{e(x["period"])}</div><div class="what"><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["org"])}</a></div>'
+        f'<li class="reveal"><div class="when">{e(x["period"])}</div><div class="what"><a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["org"])}{ICON["ext"]}<span class="sr-only"> (opens in a new tab)</span></a></div>'
         f'<div class="sub">{e(x["title"])} · {e(x["unit"])}</div></li>' for x in site["experience"])
     edu = "".join(
         f'<li class="reveal"><div class="when">{e(x["period"])}</div><div class="what">{e(x["org"])}</div><div class="sub">{e(x["title"])}</div>'
