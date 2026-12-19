@@ -160,7 +160,6 @@ def build_home():
 {nav("", True)}
 <main id="main">
 <section class="hero">
-  <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <div class="eyebrow">{e(site['role'])} · {e(site['affiliation'])}</div>
@@ -168,9 +167,8 @@ def build_home():
       <p class="tagline">Robots that <b>keep improving</b> from their own experience.</p>
       <p class="affil">Robot learning · RL · VLA models · Data flywheels</p>
       <div class="socials">{socials}</div>
-      <p class="hint">↑ move your cursor (or drag) — the arrows are a policy being steered</p>
     </div>
-    <div class="portrait"><img src="assets/img/avatar.jpg" alt="Portrait of {e(site['name'])}" width="560" height="640"></div>
+    <div class="portrait"><img src="assets/img/avatar.jpg" alt="Portrait of {e(site['name'])}"></div>
   </div>
 </section>
 
