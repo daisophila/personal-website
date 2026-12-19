@@ -45,7 +45,7 @@
      "alt": "Fence selection: candidate values above the Tukey fence are removed before taking the maximum",
      "caption": "Fence selection discards outlying, overestimated values (including the argmax) and executes the best remaining chunk. (Fig. 1b of the paper)",
      "type": "figure",
-     "size": "full"
+     "size": "narrow"
     }
    ]
   },
