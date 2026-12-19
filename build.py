@@ -94,7 +94,8 @@ def thumb(p, base, bare=False):
     elif p.get("thumb"):
         inner = f'<img src="{base}{e(p["thumb"])}" alt="Teaser figure for {e(p["title"])}" loading="lazy">'
     else:
-        return f'<div class="thumb ph" aria-hidden="true">{e(p["venue_short"])}</div>'
+        label = p["venue_short"] if p["type"] == "preprint" else f'{p["venue_short"]} {p["year"]}'
+        return f'<div class="thumb ph" aria-hidden="true">{e(label)}</div>'
     return inner if bare else f'<div class="thumb">{inner}</div>'
 
 
