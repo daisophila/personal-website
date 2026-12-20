@@ -14,10 +14,10 @@
     },
     {
      "type": "figure",
-     "src": "assets/img/projects/lifted-blp-vla-steering/problem_argmax.png",
+     "src": "assets/img/projects/lifted-blp-vla-steering/problem_argmax.svg",
      "alt": "Bar chart: a TD chunk critic with argmax selection does not beat π0.5 alone",
      "caption": "With argmax selection, a TD chunk critic (DEAS) never beats π0.5 alone (49.7%), whatever the architecture. (Table XI of the paper)",
-     "size": "narrow"
+     "size": "medium"
     }
    ]
   },
@@ -38,7 +38,7 @@
      "alt": "Macro LBLP definition: minimize weighted Q and V subject to one-step, epigraph and K-step inequality constraints",
      "caption": "The macro LBLP: every constraint uses only chunks in the data. (Definition 1 of the paper)",
      "type": "figure",
-     "size": "narrow"
+     "size": "medium"
     },
     {
      "src": "assets/img/projects/lifted-blp-vla-steering/fence_selection.png",
@@ -62,15 +62,17 @@
     },
     {
      "type": "figure",
-     "src": "assets/img/projects/lifted-blp-vla-steering/main_results.png",
+     "src": "assets/img/projects/lifted-blp-vla-steering/main_results.svg",
      "alt": "Grouped bar chart of success rates for π0.5, GR00T N1.5 and their ensemble with no critic, DEAS and CAL-LBLP",
-     "caption": "CAL-LBLP lifts π0.5 by 9.5 points (DEAS: +1.1) and brings the policy ensemble to 75.8%, close to the per-task oracle of 76.1%. (Table I of the paper)"
+     "caption": "CAL-LBLP lifts π0.5 by 9.5 points (DEAS: +1.1) and brings the policy ensemble to 75.8%, close to the per-task oracle of 76.1%. (Table I of the paper)",
+     "size": "full"
     },
     {
      "type": "figure",
      "src": "assets/img/projects/lifted-blp-vla-steering/per_task.png",
      "alt": "Per-task success rates; ensemble bars split by share of π0.5 vs GR00T chunks selected",
-     "caption": "Per task, the ensemble bar is split by which policy's chunks the critic picked (46% π0.5, 54% GR00T overall). (Fig. 2 of the paper)"
+     "caption": "Per task, the ensemble bar is split by which policy's chunks the critic picked (46% π0.5, 54% GR00T overall). (Fig. 2 of the paper)",
+     "size": "full"
     },
     {
      "type": "h3",
@@ -78,9 +80,10 @@
     },
     {
      "type": "figure",
-     "src": "assets/img/projects/lifted-blp-vla-steering/fence_vs_argmax.png",
+     "src": "assets/img/projects/lifted-blp-vla-steering/fence_vs_argmax.svg",
      "alt": "Bar chart comparing argmax and fence selection for DEAS and CAL-LBLP",
-     "caption": "Fence selection beats the argmax for both critics in every setting; for CAL-LBLP on π0.5 it is 51.9% → 59.2%. (Table XI of the paper)"
+     "caption": "Fence selection beats the argmax for both critics in every setting; for CAL-LBLP on π0.5 it is 51.9% → 59.2%. (Table XI of the paper)",
+     "size": "full"
     },
     {
      "type": "table",
@@ -131,7 +134,8 @@
      "type": "figure",
      "src": "assets/img/projects/lifted-blp-vla-steering/time_to_success.png",
      "alt": "Cumulative success over normalized task time for π0.5, GR00T N1.5 and the policy ensemble",
-     "caption": "Tasks also finish sooner: by half the time limit, π0.5 with CAL-LBLP solves 40.6% of scenes vs 33.1% with DEAS and 26.1% alone. (Fig. 3a of the paper)"
+     "caption": "Tasks also finish sooner: by half the time limit, π0.5 with CAL-LBLP solves 40.6% of scenes vs 33.1% with DEAS and 26.1% alone. (Fig. 3a of the paper)",
+     "size": "full"
     },
     {
      "type": "callout",

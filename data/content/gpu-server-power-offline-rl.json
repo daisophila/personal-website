@@ -7,17 +7,17 @@
     ]},
     {"title": "Key idea", "blocks": [
       {"type": "p", "html": "Learn the controller <b>offline</b> from server logs: a 12-D state (utilization, memory, temperature, clocks, system power, 4 fan speeds) drives a 2-D action (GPU clock 210–2520 MHz, minimum fan speed). Reward = −living reward − α·power, so the agent cannot win by simply crawling."},
-      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/overview.png", "alt": "Pipeline: GPU server logs to database, pretrain Q-network, then train TD3+BC", "caption": "Pipeline: log ~820k steps (10 days) of server state, pretrain a shared Q-network, then train TD3+BC on the frozen dataset. (Fig. 1 of the paper)"},
+      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/overview.png", "size": "full", "alt": "Pipeline: GPU server logs to database, pretrain Q-network, then train TD3+BC", "caption": "Pipeline: log ~820k steps (10 days) of server state, pretrain a shared Q-network, then train TD3+BC on the frozen dataset. (Fig. 1 of the paper)"},
       {"type": "bullets", "items": [
         "<b>TD3+BC</b>: simple, cheap offline RL; the actor runs in 0.15 ms per step on one CPU core.",
         "<b>Interval fan control (IFC)</b>: change the fan setting only when the policy's target differs by more than 10, since fans act slowly.",
         "<b>Q-network pretraining (PT)</b>: a shared Q-network first learns transition dynamics, then value."
       ]},
-      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/workloads.png", "alt": "Matrix-size patterns over steps for 13 synthetic tasks in four groups", "caption": "13 unseen synthetic test workloads (matrix-multiply size N over time): cyclic large/small N, constant N, slight oscillation. (Fig. 3 of the paper)"}
+      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/workloads.png", "size": "full", "alt": "Matrix-size patterns over steps for 13 synthetic tasks in four groups", "caption": "13 unseen synthetic test workloads (matrix-multiply size N over time): cyclic large/small N, constant N, slight oscillation. (Fig. 3 of the paper)"}
     ]},
     {"title": "Results", "blocks": [
       {"type": "h3", "text": "Main benchmark"},
-      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/synthetic-per-task.png", "alt": "Per-task bars: power reduced on all 13 tasks, execution time reduced on 11", "caption": "Ours vs. the default GPU server control on each synthetic task: lower power on all 13, shorter execution time on 11. (Tables 2–3 of the paper, redrawn)"},
+      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/synthetic-per-task.svg", "size": "full", "alt": "Per-task bars for ours: power reduced on all 13 tasks (top), execution time reduced on 11 of 13 (bottom)", "caption": "Ours vs. the default GPU server control on each synthetic task: lower power on all 13, shorter execution time on 11 (orange = slower: tasks 0 and 12). (Tables 2–3 of the paper, redrawn)"},
       {"type": "table", "caption": "LLaMA-2 7B fine-tuning on the L40S, Δpower / Δtime (%) vs. default control, per batch size. (Table 4 of the paper)",
        "columns": ["Model", "bs 16", "bs 32", "bs 48", "bs 64"],
        "rows": [
@@ -31,9 +31,9 @@
       {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/llama-trace.png", "alt": "Power traces: baseline 472 W, ours 440 W, baseline 470 W; step time 12.3 s, 12.7 s, 12.4 s", "caption": "Live LLaMA-2 run (bs 64), switching baseline → ours → baseline: system power 472 → 440 W, GPU power 301 → 280 W, step time 12.3 → 12.7 s. (Fig. 5 of the paper)", "size": "narrow"},
       {"type": "h3", "text": "Does it fix the problem?"},
       {"type": "p", "html": "A power-only controller would trade speed for watts. Ours lands in the “less power <i>and</i> faster” quadrant on 11 of 13 synthetic tasks."},
-      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/tradeoff-scatter.png", "alt": "Scatter of execution-time change vs power change; ours concentrated in the lower-left quadrant", "caption": "Every (task, model) pair as Δpower vs. Δtime; lower-left beats the baseline on both. (Tables 2–3 of the paper, redrawn)", "size": "narrow"},
-      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/ablation.png", "alt": "Mean power and time change for four model variants on synthetic and LLaMA-2 tasks", "caption": "Ablation, averaged: IFC and PT each add power savings; the full model is best on both power and time for synthetic tasks, and saves the most power with the smallest slowdown on LLaMA-2. (Means of Tables 2–4 of the paper)"},
-      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/learning-curve.png", "alt": "Execution time, power and return relative to baseline over 1M training steps", "caption": "Online evaluation during offline training (LLaMA-2, bs 64): power falls to −6.95% while return rises +6.00%. (Fig. 4 of the paper)"}
+      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/tradeoff-scatter.svg", "alt": "Scatter of execution-time change vs power change; ours concentrated in the lower-left quadrant", "caption": "Every (task, model) pair as Δpower vs. Δtime; shaded lower-left beats the baseline on both; the star is our 13-task mean. (Tables 2–3 of the paper, redrawn)", "size": "medium"},
+      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/ablation.svg", "size": "full", "alt": "Mean power and time change for four model variants on synthetic and LLaMA-2 tasks", "caption": "Ablation, averaged: IFC and PT each add power savings; the full model is best on both power and time for synthetic tasks, and saves the most power with the smallest slowdown on LLaMA-2. (Means of Tables 2–4 of the paper)"},
+      {"type": "figure", "src": "assets/img/projects/gpu-server-power-offline-rl/learning-curve.png", "size": "full", "alt": "Execution time, power and return relative to baseline over 1M training steps", "caption": "Online evaluation during offline training (LLaMA-2, bs 64): power falls to −6.95% while return rises +6.00%. (Fig. 4 of the paper)"}
     ]}
   ]
 }
