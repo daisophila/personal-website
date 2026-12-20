@@ -296,3 +296,5 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 /* on desktop the "Project page" entry is the hover button on the picture; touch/narrow screens keep a plain chip */
 @media (hover: hover) and (min-width: 721px) { .proj-chip { display: none; } }
 .figs.eqh figcaption { align-self: start; }
+
+.fig-img video { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }

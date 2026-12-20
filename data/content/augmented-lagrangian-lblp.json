@@ -22,13 +22,6 @@
      "html": "Solve the same LP with the <b>method of multipliers</b> (augmented Lagrangian). Each constraint family gets a multiplier µ learned by dual ascent, µ ← [µ + ρ<i>y</i>]<sub>+</sub>, and one penalty ρ is the only coefficient."
     },
     {
-     "type": "figure",
-     "src": "assets/img/projects/augmented-lagrangian-lblp/row_weight.svg",
-     "alt": "Gradient weight per row versus violation: hinge is a constant step, augmented Lagrangian grows linearly",
-     "caption": "A violated row's gradient weight grows with its violation, [µ + ρ<i>y</i>]<sub>+</sub>, instead of a fixed λ. (Illustration of Eqs. 2–4 of the paper, µ = 1, λ = 2.5)",
-     "size": "medium"
-    },
-    {
      "type": "bullets",
      "items": [
       "Convex case: fixed points are the KKT pairs of LBLP for every ρ &gt; 0.",
@@ -52,6 +45,20 @@
      ]
     },
     {
+     "type": "video",
+     "src": "assets/media/e122_antg_success_tile.mp4",
+     "poster": "assets/media/e122_antg_success_tile-poster.jpg",
+     "alt": "AL-LBLP rollout on antmaze-giant: bird's-eye, chase and ego views",
+     "caption": "A successful AL-LBLP rollout on antmaze-giant (bird's-eye, chase and ego views)."
+    },
+    {
+     "type": "video",
+     "src": "assets/media/e122_humg_success_tile.mp4",
+     "poster": "assets/media/e122_humg_success_tile-poster.jpg",
+     "alt": "AL-LBLP rollout on humanoidmaze-giant: bird's-eye, chase and ego views",
+     "caption": "A successful AL-LBLP rollout on humanoidmaze-giant (bird's-eye, chase and ego views)."
+    },
+    {
      "type": "figure",
      "src": "assets/img/projects/augmented-lagrangian-lblp/main_avg.svg",
      "alt": "Average success on 50 OGBench tasks grouped by policy type",
@@ -60,13 +67,14 @@
     },
     {
      "type": "table",
-     "caption": "Long-horizon navigation with K = 50, γ = 0.999 (five-task success %, 8 seeds; LQL uses 2M steps incl. ≥1M online). (Table 2 and Sec. 5.2.1 of the paper)",
+     "caption": "Long-horizon navigation with K = 50, γ = 0.999 (five-task success %, 8 seeds; LQL uses 2M steps incl. ≥1M online; TRL is goal-conditioned, trained on a 1B-transition dataset, 4 seeds). (Table 2 and Sec. 5.2.1, C.1–C.2 of the paper)",
      "columns": [
       "Environment",
-      "ALBUM (batch 256)",
-      "AL-LBLP (batch 256)",
-      "AL-LBLP (batch 4096)",
-      "LQL"
+      "ALBUM<br>(batch 256)",
+      "AL-LBLP<br>(batch 256)",
+      "AL-LBLP<br>(batch 4096)",
+      "LQL<br>(off2on RL)",
+      "TRL<br>(data 250× larger)"
      ],
      "rows": [
       [
@@ -74,17 +82,19 @@
        "29.5",
        "64.6",
        "<b>79.8</b>",
-       "65.4"
+       "65.4",
+       "–"
       ],
       [
        "humanoidmaze-giant",
        "1.2",
        "71.0",
        "<b>81.5</b>",
-       "75.7"
+       "75.7",
+       "79"
       ]
      ],
-     "note": "higher is better; AL-LBLP uses 1M offline steps only"
+     "note": "higher is better; AL-LBLP uses 1M offline steps only; – : not reported"
     },
     {
      "type": "figure",
