@@ -55,10 +55,6 @@
      ]
     },
     {
-     "type": "h3",
-     "text": "Main benchmark"
-    },
-    {
      "type": "p",
      "html": "18 Atomic-Seen tasks of RoboCasa365, 360 scenes, best-of-16. One critic, trained once on π0.5 rollouts (failures included)."
     },
@@ -75,10 +71,6 @@
      "alt": "Per-task success rates; ensemble bars split by share of π0.5 vs GR00T chunks selected",
      "caption": "Per task, the ensemble bar is split by which policy's chunks the critic picked (46% π0.5, 54% GR00T overall). (Fig. 2 of the paper)",
      "size": "full"
-    },
-    {
-     "type": "h3",
-     "text": "Why it works"
     },
     {
      "type": "figure",

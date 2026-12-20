@@ -57,10 +57,6 @@
      ]
     },
     {
-     "type": "h3",
-     "text": "Main benchmark"
-    },
-    {
      "type": "figure",
      "src": "assets/img/projects/lifted-blp-offline-rl/ogbench_main.svg",
      "alt": "OGBench success rates for IQL, ReBRAC, FQL and ALBUM over ten task categories",
@@ -73,10 +69,6 @@
      "alt": "Average success versus GFLOP per step",
      "caption": "ALBUM sits on the success-vs-compute Pareto frontier; vs. FQL it uses 50% fewer parameters, 39% less peak memory and 44% less time per step. (Fig. 6 of the paper)",
      "size": "full"
-    },
-    {
-     "type": "h3",
-     "text": "Why it works"
     },
     {
      "type": "figure",

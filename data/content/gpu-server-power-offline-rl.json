@@ -58,10 +58,6 @@
      ]
     },
     {
-     "type": "h3",
-     "text": "Main benchmark"
-    },
-    {
      "type": "figure",
      "src": "assets/img/projects/gpu-server-power-offline-rl/synthetic-per-task.svg",
      "size": "full",
@@ -119,10 +115,6 @@
      "alt": "Power traces: baseline 472 W, ours 440 W, baseline 470 W; step time 12.3 s, 12.7 s, 12.4 s",
      "caption": "Live LLaMA-2 run (bs 64), switching baseline → ours → baseline: system power 472 → 440 W, GPU power 301 → 280 W, step time 12.3 → 12.7 s. (Fig. 5 of the paper)",
      "size": "narrow"
-    },
-    {
-     "type": "h3",
-     "text": "Why it works"
     },
     {
      "type": "p",
