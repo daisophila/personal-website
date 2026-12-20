@@ -59,7 +59,8 @@
     "thumb": "assets/media/augmented-lagrangian-lblp-poster.jpg",
     "video": "assets/media/augmented-lagrangian-lblp.mp4",
     "tldr": "",
-    "abstract": ""
+    "abstract": "",
+    "no_page_media": true
   },
   {
     "slug": "lifted-blp-offline-rl",
