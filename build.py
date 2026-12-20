@@ -331,8 +331,8 @@ def build_project(i, p):
     base = "../../"
     eq = '<p class="note">* equal contribution</p>' if has_equal(p) else ""
     media = ""
-    if p.get("no_page_media"):
-        media = ""
+    if p.get("hero") and p.get("hero_caption"):
+        media = '<div class="hero-fig">' + _fig({"src": p["hero"], "alt": p.get("hero_alt", ""), "caption": p["hero_caption"]}, base) + '</div>'
     elif p.get("hero"):
         media = f'<div class="media"><img src="{base}{e(p["hero"])}" alt="Overview figure for {e(p["title"])}" decoding="async"></div>'
     elif p.get("video") or p.get("thumb"):
