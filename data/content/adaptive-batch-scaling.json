@@ -44,6 +44,15 @@
    "title": "Results",
    "blocks": [
     {
+     "type": "bullets",
+     "items": [
+      "<b>Broad gains.</b> PQN+ABS improves on most of the 57 Atari games (losses on 7).",
+      "<b>Problem solved.</b> A large fixed batch hurts PQN-L/XL, but ABS reaching the same 16,384 samples helps; the gain grows from +24% (PQN) to +192% (PQN-XL).",
+      "<b>Stabler training.</b> ABS scores higher in the first 10% of training in 7/10 games and has lower late-stage variance in 6/10.",
+      "<b>Beyond PQN.</b> The same recipe works for PPO on MuJoCo, using KL divergence as the stability signal."
+     ]
+    },
+    {
      "type": "h3",
      "text": "Main benchmark"
     },
