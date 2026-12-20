@@ -89,51 +89,6 @@
      "size": "full"
     },
     {
-     "type": "table",
-     "caption": "Same architecture, data and selection: only the learning algorithm changes. Success rate (%). (Table II of the paper)",
-     "columns": [
-      "Critic",
-      "Architecture",
-      "π0.5",
-      "GR00T",
-      "Ensemble"
-     ],
-     "rows": [
-      [
-       "DEAS (1)",
-       "original",
-       "36.9",
-       "72.2",
-       "50.8"
-      ],
-      [
-       "DEAS (2)",
-       "original",
-       "42.5",
-       "73.3",
-       "60.0"
-      ],
-      [
-       "DEAS (3)",
-       "ours",
-       "50.8",
-       "73.6",
-       "68.1"
-      ],
-      [
-       "CAL-LBLP (ours)",
-       "ours",
-       "<b>59.2</b>",
-       "<b>73.9</b>",
-       "<b>75.8</b>"
-      ]
-     ],
-     "highlight_rows": [
-      3
-     ],
-     "note": "All rows use fence selection. DEAS (1): paper setting; (2): our sample budget; (3): our architecture."
-    },
-    {
      "type": "figure",
      "src": "assets/img/projects/lifted-blp-vla-steering/time_to_success.png",
      "alt": "Cumulative success over normalized task time for π0.5, GR00T N1.5 and the policy ensemble",
