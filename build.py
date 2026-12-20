@@ -113,7 +113,7 @@ def big_media(p):
         return ""
     return (f'<div class="more"><div class="more-in"><div class="pub-media bigwrap">{inner}'
             f'<a class="pub-hot" href="projects/{e(p["slug"])}/" aria-label="Go to project page: {e(p["title"])}">'
-            f'<span class="pub-cta">Go to Project Page <span aria-hidden="true">→</span></span></a></div></div></div>')
+            f'<span class="pub-cta"><span class="cta-label">Go to Project Page</span><svg class="cta-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>')
 
 
 def plinks(p):
