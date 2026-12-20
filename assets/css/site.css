@@ -263,6 +263,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 .figs.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .figs.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .figs .fig { margin: 0; max-width: none; }
+.figs.eqh { align-items: stretch; grid-template-rows: auto auto; }
+.figs.eqh .fig { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.figs.eqh .fig-img { display: flex; align-items: center; justify-content: center; }
 .tbl { margin: 24px 0; }
 .tscroll { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg-elev); box-shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 10px 28px rgba(20, 24, 40, .05); }
 .tbl table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .93rem; font-variant-numeric: tabular-nums; }
@@ -276,7 +279,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 .tbl .tnote { margin: 8px 4px 0; font-size: .8rem; color: var(--muted); }
 .callout.inline { margin: 24px 0; }
 .callout.inline b { display: inline; font: inherit; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--accent); margin: 0; }
-@media (max-width: 720px) { .figs.n2, .figs.n3 { grid-template-columns: 1fr; } .fig.medium, .fig.narrow { max-width: 100%; } .fig-img { padding: 10px; border-radius: 12px; } .psec h2 { font-size: 1.45rem; } }
+@media (max-width: 720px) { .figs.n2, .figs.n3 { grid-template-columns: 1fr !important; } .fig.medium, .fig.narrow { max-width: 100%; } .fig-img { padding: 10px; border-radius: 12px; } .psec h2 { font-size: 1.45rem; } }
 
 /* hover overlay on the expanded publication picture: only the centre zone (.pub-hot) is a link; it dims/blurs the picture and shows a "Go to Project Page" button. Elsewhere the picture is just a picture. */
 .pub-media { position: relative; display: block; border-radius: 10px; overflow: hidden; }
@@ -292,3 +295,4 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 
 /* on desktop the "Project page" entry is the hover button on the picture; touch/narrow screens keep a plain chip */
 @media (hover: hover) and (min-width: 721px) { .proj-chip { display: none; } }
+.figs.eqh figcaption { align-self: start; }

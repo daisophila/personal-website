@@ -299,7 +299,8 @@ def render_block(b, base):
         return _fig(b, base)
     if t == "figures":
         items = b["items"]
-        return f'<div class="figs n{len(items)}">' + "".join(_fig(i, base) for i in items) + "</div>"
+        style = f' style="grid-template-columns:{b["cols"]}"' if b.get("cols") else ""
+        return f'<div class="figs n{len(items)}{' eqh' if b.get('equal') else ''}"{style}>' + "".join(_fig(i, base) for i in items) + "</div>"
     if t == "table":
         hl = set(b.get("highlight_rows", []))
         head = "".join(f"<th>{c}</th>" for c in b["columns"])

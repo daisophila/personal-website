@@ -34,24 +34,36 @@
      ]
     },
     {
-     "src": "assets/img/projects/lifted-blp-vla-steering/macro_lblp.png",
-     "alt": "Macro LBLP definition: minimize weighted Q and V subject to one-step, epigraph and K-step inequality constraints",
-     "caption": "The macro LBLP: every constraint uses only chunks in the data. (Definition 1 of the paper)",
-     "type": "figure",
-     "size": "medium"
-    },
-    {
-     "src": "assets/img/projects/lifted-blp-vla-steering/fence_selection.png",
-     "alt": "Fence selection: candidate values above the Tukey fence are removed before taking the maximum",
-     "caption": "Fence selection discards outlying, overestimated values (including the argmax) and executes the best remaining chunk. (Fig. 1b of the paper)",
-     "type": "figure",
-     "size": "narrow"
+     "type": "figures",
+     "cols": "1.93fr .92fr",
+     "items": [
+      {
+       "src": "assets/img/projects/lifted-blp-vla-steering/macro_lblp.png",
+       "alt": "Macro LBLP definition: minimize weighted Q and V subject to one-step, epigraph and K-step inequality constraints",
+       "caption": "The macro LBLP: every constraint uses only chunks in the data. (Definition 1 of the paper)"
+      },
+      {
+       "src": "assets/img/projects/lifted-blp-vla-steering/fence_selection.png",
+       "alt": "Fence selection: candidate values above the Tukey fence are removed before taking the maximum",
+       "caption": "Fence selection discards outlying, overestimated values (including the argmax) and executes the best remaining chunk. (Fig. 1b of the paper)"
+      }
+     ],
+     "equal": true
     }
    ]
   },
   {
    "title": "Results",
    "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      "<b>Higher success.</b> CAL-LBLP lifts π0.5 from 49.7% to 59.2% (+9.5 points), where the TD critic (DEAS) gains only +1.1.",
+      "<b>Policy ensemble.</b> One critic ranking pooled π0.5 and GR00T N1.5 chunks reaches 75.8%, close to the per-task oracle (76.1%).",
+      "<b>Problem solved.</b> Under argmax, even the best TD critic (DEAS, 49.2%) never beats π0.5 alone (49.7%) because it picks overestimated chunks. Fence selection drops those outliers and wins in every setting; for CAL-LBLP on π0.5, 51.9% → 59.2%.",
+      "<b>Faster.</b> By half the time limit, π0.5 with CAL-LBLP solves 40.6% of scenes vs 33.1% with DEAS and 26.1% alone."
+     ]
+    },
     {
      "type": "h3",
      "text": "Main benchmark"
@@ -84,51 +96,6 @@
      "alt": "Bar chart comparing argmax and fence selection for DEAS and CAL-LBLP",
      "caption": "Fence selection beats the argmax for both critics in every setting; for CAL-LBLP on π0.5 it is 51.9% → 59.2%. (Table XI of the paper)",
      "size": "full"
-    },
-    {
-     "type": "table",
-     "caption": "Same architecture, data and selection: only the learning algorithm changes. Success rate (%). (Table II of the paper)",
-     "columns": [
-      "Critic",
-      "Architecture",
-      "π0.5",
-      "GR00T",
-      "Ensemble"
-     ],
-     "rows": [
-      [
-       "DEAS (1)",
-       "original",
-       "36.9",
-       "72.2",
-       "50.8"
-      ],
-      [
-       "DEAS (2)",
-       "original",
-       "42.5",
-       "73.3",
-       "60.0"
-      ],
-      [
-       "DEAS (3)",
-       "ours",
-       "50.8",
-       "73.6",
-       "68.1"
-      ],
-      [
-       "CAL-LBLP (ours)",
-       "ours",
-       "<b>59.2</b>",
-       "<b>73.9</b>",
-       "<b>75.8</b>"
-      ]
-     ],
-     "highlight_rows": [
-      3
-     ],
-     "note": "All rows use fence selection. DEAS (1): paper setting; (2): our sample budget; (3): our architecture."
     },
     {
      "type": "figure",
