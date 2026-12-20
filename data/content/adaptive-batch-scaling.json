@@ -53,10 +53,6 @@
      ]
     },
     {
-     "type": "h3",
-     "text": "Main benchmark"
-    },
-    {
      "type": "figure",
      "src": "assets/img/projects/adaptive-batch-scaling/atari57-gain.webp",
      "alt": "Per-game log-scaled improvement of PQN+ABS over PQN on Atari-57; most bars positive",
@@ -164,10 +160,6 @@
      "alt": "Learning curves on ten Atari games for PQN, GNS and ABS",
      "caption": "Learning curves on Atari-10: ABS (“Ours”, red) vs. vanilla PQN (“Baseline”, blue) and GNS (grey). (Fig. 3 of the paper)",
      "size": "full"
-    },
-    {
-     "type": "h3",
-     "text": "Does it fix the problem?"
     },
     {
      "type": "p",

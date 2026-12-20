@@ -51,10 +51,6 @@
      ]
     },
     {
-     "type": "h3",
-     "text": "Main benchmark"
-    },
-    {
      "type": "figure",
      "src": "assets/img/projects/psqn/d4rl_avg.svg",
      "alt": "D4RL average normalized score per algorithm, baseline vs ours",
@@ -71,10 +67,6 @@
      "src": "assets/img/projects/psqn/curves.png",
      "alt": "TD3+BC learning curves with and without pretraining",
      "caption": "After the short pretraining phase (red line), TD3+BC quickly overtakes the vanilla agent. (Fig. 4 of the paper)"
-    },
-    {
-     "type": "h3",
-     "text": "Does it fix the problem?"
     },
     {
      "type": "figure",

@@ -52,10 +52,6 @@
      ]
     },
     {
-     "type": "h3",
-     "text": "Main benchmark"
-    },
-    {
      "type": "figure",
      "src": "assets/img/projects/augmented-lagrangian-lblp/main_avg.svg",
      "alt": "Average success on 50 OGBench tasks grouped by policy type",
@@ -96,10 +92,6 @@
      "alt": "Success versus batch size: AL-LBLP stays high while FQL and FAC fall to zero",
      "caption": "Only the batch size grows: TD-based FQL and FAC collapse to ~0, AL-LBLP holds or improves up to 8192. (Table 9 of the paper)",
      "size": "full"
-    },
-    {
-     "type": "h3",
-     "text": "Does it fix the problem?"
     },
     {
      "type": "figure",
