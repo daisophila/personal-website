@@ -285,8 +285,18 @@ def _fig(b, base):
     return f'<figure class="{cls}"><div class="fig-img">{_img(b["src"], base, b.get("alt", ""))}</div>{cap}</figure>'
 
 
+def _video(b, base):
+    cap = f'<figcaption>{b["caption"]}</figcaption>' if b.get("caption") else ""
+    poster = f' poster="{base}{b["poster"]}"' if b.get("poster") else ""
+    v = (f'<video class="fig-video" data-inview muted loop playsinline preload="none"{poster} '
+         f'aria-label="{b.get("alt", "")}"><source src="{base}{b["src"]}" type="video/mp4"></video>')
+    return f'<figure class="fig"><div class="fig-img">{v}</div>{cap}</figure>'
+
+
 def render_block(b, base):
     t = b["type"]
+    if t == "video":
+        return _video(b, base)
     if t == "p":
         return f'<p>{b["html"]}</p>'
     if t == "bullets":

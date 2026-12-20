@@ -45,6 +45,20 @@
      ]
     },
     {
+     "type": "video",
+     "src": "assets/media/e122_antg_success_tile.mp4",
+     "poster": "assets/media/e122_antg_success_tile-poster.jpg",
+     "alt": "AL-LBLP rollout on antmaze-giant: bird's-eye, chase and ego views",
+     "caption": "A successful AL-LBLP rollout on antmaze-giant (bird's-eye, chase and ego views)."
+    },
+    {
+     "type": "video",
+     "src": "assets/media/e122_humg_success_tile.mp4",
+     "poster": "assets/media/e122_humg_success_tile-poster.jpg",
+     "alt": "AL-LBLP rollout on humanoidmaze-giant: bird's-eye, chase and ego views",
+     "caption": "A successful AL-LBLP rollout on humanoidmaze-giant (bird's-eye, chase and ego views)."
+    },
+    {
      "type": "figure",
      "src": "assets/img/projects/augmented-lagrangian-lblp/main_avg.svg",
      "alt": "Average success on 50 OGBench tasks grouped by policy type",
