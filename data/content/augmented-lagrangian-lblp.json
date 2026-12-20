@@ -22,13 +22,6 @@
      "html": "Solve the same LP with the <b>method of multipliers</b> (augmented Lagrangian). Each constraint family gets a multiplier µ learned by dual ascent, µ ← [µ + ρ<i>y</i>]<sub>+</sub>, and one penalty ρ is the only coefficient."
     },
     {
-     "type": "figure",
-     "src": "assets/img/projects/augmented-lagrangian-lblp/row_weight.svg",
-     "alt": "Gradient weight per row versus violation: hinge is a constant step, augmented Lagrangian grows linearly",
-     "caption": "A violated row's gradient weight grows with its violation, [µ + ρ<i>y</i>]<sub>+</sub>, instead of a fixed λ. (Illustration of Eqs. 2–4 of the paper, µ = 1, λ = 2.5)",
-     "size": "medium"
-    },
-    {
      "type": "bullets",
      "items": [
       "Convex case: fixed points are the KKT pairs of LBLP for every ρ &gt; 0.",

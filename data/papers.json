@@ -60,7 +60,9 @@
     "video": "assets/media/augmented-lagrangian-lblp.mp4",
     "tldr": "",
     "abstract": "",
-    "no_page_media": true
+    "hero": "assets/img/projects/augmented-lagrangian-lblp/row_weight.svg",
+    "hero_alt": "Gradient weight per row versus violation: hinge is a constant step, augmented Lagrangian grows linearly",
+    "hero_caption": "A violated row's gradient weight grows with its violation, [µ + ρ<i>y</i>]<sub>+</sub>, instead of a fixed λ. (Illustration of Eqs. 2–4 of the paper, µ = 1, λ = 2.5)"
   },
   {
     "slug": "lifted-blp-offline-rl",

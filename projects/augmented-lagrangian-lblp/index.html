@@ -32,7 +32,7 @@
   <div class="authors"><span class="me">Jongchan Park</span>, Hyukjun Yang*, Narim Jeong*, Donghwan Lee</div><p class="note">* equal contribution</p>
   <div class="plinks"><a class="chip" href="https://arxiv.org/abs/2611.14183" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>Paper</a></div>
 </div>
-
+<div class="hero-fig"><figure class="fig"><div class="fig-img"><img src="../../assets/img/projects/augmented-lagrangian-lblp/row_weight.svg" alt="Gradient weight per row versus violation: hinge is a constant step, augmented Lagrangian grows linearly" loading="lazy" decoding="async"></div><figcaption>A violated row's gradient weight grows with its violation, [µ + ρ<i>y</i>]<sub>+</sub>, instead of a fixed λ. (Illustration of Eqs. 2–4 of the paper, µ = 1, λ = 2.5)</figcaption></figure></div>
 <div class="proj-body">
   <div class="callout"><b>TL;DR</b>Solving the lifted Bellman LP with learned Lagrange multipliers instead of fixed hinge weights gives a single-critic, target-free offline RL method that scales to long horizons and large batches.</div>
   
@@ -42,7 +42,6 @@
 </section>
 <section class="psec" id="key-idea"><h2>Key idea</h2>
 <p>Solve the same LP with the <b>method of multipliers</b> (augmented Lagrangian). Each constraint family gets a multiplier µ learned by dual ascent, µ ← [µ + ρ<i>y</i>]<sub>+</sub>, and one penalty ρ is the only coefficient.</p>
-<figure class="fig medium"><div class="fig-img"><img src="../../assets/img/projects/augmented-lagrangian-lblp/row_weight.svg" alt="Gradient weight per row versus violation: hinge is a constant step, augmented Lagrangian grows linearly" loading="lazy" decoding="async"></div><figcaption>A violated row's gradient weight grows with its violation, [µ + ρ<i>y</i>]<sub>+</sub>, instead of a fixed λ. (Illustration of Eqs. 2–4 of the paper, µ = 1, λ = 2.5)</figcaption></figure>
 <ul><li>Convex case: fixed points are the KKT pairs of LBLP for every ρ &gt; 0.</li><li>The critic never queries the policy, so Gaussian, flow and best-of-<i>N</i> actors share one critic.</li><li>Gaussian actor: DDPG+BC with the Q-term normalized by |<i>Q</i> − <i>V</i>| (advantage), not |<i>Q</i>|.</li></ul>
 </section>
 <section class="psec" id="results"><h2>Results</h2>
