@@ -111,8 +111,9 @@ def big_media(p):
         inner = f'<img class="big" src="{e(p["thumb"])}" alt="" loading="lazy">'
     else:
         return ""
-    return (f'<div class="more"><div class="more-in"><a class="pub-media bigwrap" href="projects/{e(p["slug"])}/" '
-            f'aria-label="Project page: {e(p["title"])}" tabindex="-1">{inner}<span class="pub-hot"></span><span class="pub-cta">Project page <span aria-hidden="true">→</span></span></a></div></div>')
+    return (f'<div class="more"><div class="more-in"><div class="pub-media bigwrap">{inner}'
+            f'<a class="pub-hot" href="projects/{e(p["slug"])}/" aria-label="Go to project page: {e(p["title"])}">'
+            f'<span class="pub-cta"><span class="cta-label">Go to Project Page</span><svg class="cta-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>')
 
 
 def plinks(p):
@@ -171,12 +172,12 @@ def build_home():
     for p in papers:
         eq = '<div class="authors" style="margin:-4px 0 8px;font-size:.8rem">* equal contribution</div>' if has_equal(p) else ""
         pubs.append(f"""<article class="pub reveal{"" if p.get("thumb") else " no-big"}" data-type="{e(p['type'])}">
-  <a class="pub-media" href="projects/{e(p['slug'])}/" aria-label="Project page: {e(p['title'])}" tabindex="-1">{thumb(p, '')}<span class="pub-hot"></span><span class="pub-cta">Project page <span aria-hidden="true">→</span></span></a>
+  <div class="pub-media">{thumb(p, '')}</div>
   <div>
     <h3>{e(p['title'])}</h3>
     <div class="authors">{authors_html(p)}</div>{eq}
     <div class="venue">{venue_line(p)}</div>
-    <div class="plinks"><a class="chip" href="projects/{e(p['slug'])}/">Project page →</a>{plinks(p)}</div>
+    <div class="plinks"><a class="chip proj-chip" href="projects/{e(p['slug'])}/">Project page →</a>{plinks(p)}</div>
   </div>{big_media(p)}
 </article>""")
 
@@ -348,7 +349,7 @@ def build_project(i, p):
   <div class="venue">{venue_line(p)}</div>
   <h1>{e(p['title'])}</h1>
   <div class="authors">{authors_html(p)}</div>{eq}
-  <div class="plinks">{plinks(p)}</div>
+  <div class="plinks"><a class="chip proj-chip" href="projects/{e(p['slug'])}/">Project page →</a>{plinks(p)}</div>
 </div>
 {media}
 <div class="proj-body">
