@@ -278,13 +278,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 .callout.inline b { display: inline; font: inherit; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--accent); margin: 0; }
 @media (max-width: 720px) { .figs.n2, .figs.n3 { grid-template-columns: 1fr; } .fig.medium, .fig.narrow { max-width: 100%; } .fig-img { padding: 10px; border-radius: 12px; } .psec h2 { font-size: 1.45rem; } }
 
-/* hover overlay on publication media: grey blur + "Project page" button */
+/* hover overlay on the expanded publication picture: only the centre zone (.pub-hot) is a link; it dims/blurs the picture and shows a "Go to Project Page" button. Elsewhere the picture is just a picture. */
 .pub-media { position: relative; display: block; border-radius: 10px; overflow: hidden; }
-.pub-media::after { content: ""; position: absolute; inset: 0; background: rgba(104, 110, 124, .38); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; transition: opacity .22s ease; pointer-events: none; }
-.pub-cta { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -46%); padding: 10px 20px; border-radius: 999px; background: #fff; color: var(--accent); font: 600 .95rem/1 var(--font); white-space: nowrap; box-shadow: 0 6px 22px rgba(20, 24, 40, .28); opacity: 0; transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
-.pub-hot { position: absolute; inset: 20% 18%; z-index: 3; }
-@media (hover: hover) {
-  /* the overlay only appears while the pointer is around the middle of the picture, and fades again toward the sides */
-  .pub-media:has(.pub-hot:hover)::after, .pub-media:focus-visible::after { opacity: 1; }
-  .pub-media:has(.pub-hot:hover) .pub-cta, .pub-media:focus-visible .pub-cta { opacity: 1; transform: translate(-50%, -50%); }
-}
+.pub-media.bigwrap { display: inline-block; max-width: 100%; line-height: 0; }
+.pub-media .pub-hot { position: absolute; inset: 20% 18%; z-index: 3; display: block; border-radius: 12px; }
+.pub-media::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(104, 110, 124, .38); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; transition: opacity .22s ease; pointer-events: none; }
+.pub-cta { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -46%); padding: 11px 22px; border-radius: 999px; background: #fff; color: var(--accent); font: 600 .95rem/1 var(--font); line-height: 1; white-space: nowrap; box-shadow: 0 6px 22px rgba(20, 24, 40, .28); opacity: 0; transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
+.pub-media:has(.pub-hot:hover)::after, .pub-media:has(.pub-hot:focus-visible)::after { opacity: 1; }
+.pub-hot:hover .pub-cta, .pub-hot:focus-visible .pub-cta { opacity: 1; transform: translate(-50%, -50%); }
+.pub-hot:focus-visible { outline: none; }
+
+/* on desktop the "Project page" entry is the hover button on the picture; touch/narrow screens keep a plain chip */
+@media (hover: hover) and (min-width: 721px) { .proj-chip { display: none; } }
