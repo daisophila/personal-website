@@ -111,7 +111,8 @@ def big_media(p):
         inner = f'<img class="big" src="{e(p["thumb"])}" alt="" loading="lazy">'
     else:
         return ""
-    return f'<div class="more"><div class="more-in">{inner}</div></div>'
+    return (f'<div class="more"><div class="more-in"><a class="pub-media bigwrap" href="projects/{e(p["slug"])}/" '
+            f'aria-label="Project page: {e(p["title"])}" tabindex="-1">{inner}<span class="pub-hot"></span><span class="pub-cta">Project page <span aria-hidden="true">→</span></span></a></div></div>')
 
 
 def plinks(p):
@@ -170,9 +171,9 @@ def build_home():
     for p in papers:
         eq = '<div class="authors" style="margin:-4px 0 8px;font-size:.8rem">* equal contribution</div>' if has_equal(p) else ""
         pubs.append(f"""<article class="pub reveal{"" if p.get("thumb") else " no-big"}" data-type="{e(p['type'])}">
-  <a href="projects/{e(p['slug'])}/" aria-label="Project page: {e(p['title'])}" tabindex="-1">{thumb(p, '')}</a>
+  <a class="pub-media" href="projects/{e(p['slug'])}/" aria-label="Project page: {e(p['title'])}" tabindex="-1">{thumb(p, '')}<span class="pub-hot"></span><span class="pub-cta">Project page <span aria-hidden="true">→</span></span></a>
   <div>
-    <h3><a href="projects/{e(p['slug'])}/">{e(p['title'])}</a></h3>
+    <h3>{e(p['title'])}</h3>
     <div class="authors">{authors_html(p)}</div>{eq}
     <div class="venue">{venue_line(p)}</div>
     <div class="plinks"><a class="chip" href="projects/{e(p['slug'])}/">Project page →</a>{plinks(p)}</div>
@@ -261,10 +262,26 @@ def load_content(slug):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
+def _img(src, base, alt=""):
+    """<img> with intrinsic size (no layout shift) and a cap so low-res bitmaps are never upscaled."""
+    f = ROOT / src
+    extra = ""
+    if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+        try:
+            from PIL import Image
+            with Image.open(f) as im:
+                w, h = im.size
+            extra = f' width="{w}" height="{h}"'
+        except Exception:
+            pass
+    return f'<img src="{base}{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async"{extra}>'
+
+
 def _fig(b, base):
     cap = f'<figcaption>{b["caption"]}</figcaption>' if b.get("caption") else ""
-    cls = "fig narrow" if b.get("size") == "narrow" else "fig"
-    return (f'<figure class="{cls}"><div class="fig-img"><img src="{base}{e(b["src"])}" alt="{e(b.get("alt", ""))}" loading="lazy"></div>{cap}</figure>')
+    size = b.get("size", "full")
+    cls = "fig" + (f" {size}" if size in ("narrow", "medium") else "")
+    return f'<figure class="{cls}"><div class="fig-img">{_img(b["src"], base, b.get("alt", ""))}</div>{cap}</figure>'
 
 
 def render_block(b, base):
@@ -298,8 +315,14 @@ def render_sections(content, base):
     out = []
     for sec in content.get("sections", []):
         blocks = "\n".join(render_block(b, base) for b in sec["blocks"])
-        out.append(f'<section class="psec"><h2>{e(sec["title"])}</h2>\n{blocks}\n</section>')
-    return "\n".join(out)
+        sid = re.sub(r"[^a-z0-9]+", "-", sec["title"].lower()).strip("-")
+        out.append(f'<section class="psec" id="{sid}"><h2>{e(sec["title"])}</h2>\n{blocks}\n</section>')
+    nav = ""
+    if len(content.get("sections", [])) > 1:
+        links = "".join(f'<a href="#{re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-")}">{e(x["title"])}</a>'
+                        for x in content["sections"])
+        nav = f'<nav class="psnav" aria-label="On this page">{links}</nav>'
+    return nav + "\n".join(out)
 
 
 def build_project(i, p):
