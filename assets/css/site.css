@@ -213,13 +213,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
   .pub, .work { column-gap: 0; row-gap: 0; transition: transform .2s, box-shadow .2s, border-color .2s, grid-template-columns .4s ease; }
   .pub { grid-template-columns: 240px minmax(0, 1fr); align-content: start; }
   .work { grid-template-columns: 260px minmax(0, 1fr); align-items: center; }
-  .pub > a, .work-thumb { grid-row: 2; grid-column: 1; min-width: 0; overflow: hidden; margin-right: 24px; transition: opacity .3s ease, margin .4s ease; }
-  .pub > div:not(.more), .work-body { grid-row: 2; grid-column: 2; min-width: 0; padding: 0; }
+  .pub > .pub-media, .work-thumb { grid-row: 2; grid-column: 1; min-width: 0; overflow: hidden; margin-right: 24px; transition: opacity .3s ease, margin .4s ease; }
+  .pub > div:not(.more):not(.pub-media), .work-body { grid-row: 2; grid-column: 2; min-width: 0; padding: 0; }
   .more, .work-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; grid-row: 1; grid-column: 1 / -1; order: 0; }
   .more-in { overflow: hidden; min-height: 0; }
   .pub:not(.no-big):hover, .pub:not(.no-big):focus-within { grid-template-columns: 0 minmax(0, 1fr); }
   .work:not(.no-more):hover, .work:not(.no-more):focus-within { grid-template-columns: 0 minmax(0, 1fr); }
-  .pub:not(.no-big):hover > a, .pub:not(.no-big):focus-within > a,
+  .pub:not(.no-big):hover > .pub-media, .pub:not(.no-big):focus-within > .pub-media,
   .work:not(.no-more):hover .work-thumb, .work:not(.no-more):focus-within .work-thumb { opacity: 0; margin-right: 0; }
   .pub:hover .more, .pub:focus-within .more, .work:hover .work-more, .work:focus-within .work-more { grid-template-rows: 1fr; }
   .more-in { text-align: center; }
