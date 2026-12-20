@@ -331,7 +331,9 @@ def build_project(i, p):
     base = "../../"
     eq = '<p class="note">* equal contribution</p>' if has_equal(p) else ""
     media = ""
-    if p.get("video") or p.get("thumb"):
+    if p.get("hero"):
+        media = f'<div class="media"><img src="{base}{e(p["hero"])}" alt="Overview figure for {e(p["title"])}" decoding="async"></div>'
+    elif p.get("video") or p.get("thumb"):
         media = f'<div class="media">{thumb(p, base, bare=True)}</div>'
     content = load_content(p["slug"]) or {}
     tl = content.get("tldr") or p.get("tldr") or ""
@@ -350,7 +352,7 @@ def build_project(i, p):
   <div class="venue">{venue_line(p)}</div>
   <h1>{e(p['title'])}</h1>
   <div class="authors">{authors_html(p)}</div>{eq}
-  <div class="plinks"><a class="chip proj-chip" href="projects/{e(p['slug'])}/">Project page →</a>{plinks(p)}</div>
+  <div class="plinks">{plinks(p)}</div>
 </div>
 {media}
 <div class="proj-body">

@@ -22,7 +22,8 @@
     },
     "thumb": "assets/img/paper-thumbnail/CAL-LBLP.png",
     "tldr": "",
-    "abstract": ""
+    "abstract": "",
+    "hero": "assets/img/projects/lifted-blp-vla-steering/fig1.png"
   },
   {
     "slug": "augmented-lagrangian-lblp",

@@ -47,7 +47,7 @@
       "<b>Single critic.</b> One Q, one V and no target network serve all three actors on the 50 state-based OGBench tasks.",
       "<b>Long horizon.</b> Long-horizon navigation (K = 50, γ = 0.999) is trained offline only, with 1M steps.",
       "<b>Scales with batch size.</b> TD-based FQL and FAC collapse to ~0 as the batch grows; AL-LBLP holds or improves up to 8192.",
-      "<b>Problem solved.</b> Learned multipliers keep K-step violations near zero (ALBUM: hundreds), so value propagates from the goal across the whole maze.",
+      "<b>Violations kept near zero.</b> Learned multipliers keep K-step violations near zero (ALBUM: hundreds), so value propagates from the goal across the whole maze.",
       "<b>Online too.</b> All three actors keep improving online on the same critic."
      ]
     },

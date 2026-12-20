@@ -53,7 +53,7 @@
      "items": [
       "<b>Less power, mostly faster.</b> Lower power on all 13 synthetic tasks and shorter execution time on 11.",
       "<b>LLaMA-2 7B fine-tuning.</b> On average −6.40% power at +1.27% time versus the default control; in the live run, system power drops 472 → 440 W.",
-      "<b>Problem solved.</b> It avoids the usual power-for-speed trade-off: 11 of 13 synthetic tasks land in the “less power and faster” quadrant.",
+      "<b>Trade-off avoided.</b> It avoids the usual power-for-speed trade-off: 11 of 13 synthetic tasks land in the “less power and faster” quadrant.",
       "<b>Ablation.</b> Both IFC and PT add power savings; the full model is best overall."
      ]
     },
