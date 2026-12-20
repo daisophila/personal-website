@@ -53,7 +53,7 @@
      "items": [
       "<b>Accuracy.</b> A Gaussian-policy ALBUM averages 43.4 on OGBench, on par with flow-based FQL (43.6) and +12.4 over ReBRAC; best on the four long-horizon categories.",
       "<b>Efficiency.</b> Versus FQL: 50% fewer parameters, 39% less peak memory, 44% less time per step.",
-      "<b>Problem solved.</b> A single critic needs no target network (FQL and ReBRAC drop by up to 49.5 and 95.8 points without one), and the K-step constraint carries value across long horizons (without it, at most 4.2% success)."
+      "<b>Target-free, long-horizon.</b> A single critic needs no target network (FQL and ReBRAC drop by up to 49.5 and 95.8 points without one), and the K-step constraint carries value across long horizons (without it, at most 4.2% success)."
      ]
     },
     {

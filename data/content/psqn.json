@@ -46,7 +46,7 @@
      "type": "bullets",
      "items": [
       "<b>Works with any objective.</b> Every algorithm improves on D4RL (e.g. TD3+BC 65.9 → 76.5, AWAC 71.6 → 84.3), and 7 of 8 algorithm–task pairs improve on Robomimic.",
-      "<b>Problem solved.</b> With 10% of the data, the pretrained critic's Q-error is lower on all 9 D4RL datasets (one near-tie).",
+      "<b>Q-error reduced.</b> With 10% of the data, the pretrained critic's Q-error is lower on all 9 D4RL datasets (one near-tie).",
       "<b>Data efficiency.</b> 10% of the data matches or beats vanilla TD3+BC on 100% at every data quality, and stays ahead of MOPO, MOBILE and ACL on reduced data."
      ]
     },
