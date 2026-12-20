@@ -66,7 +66,7 @@
       "ALBUM<br>(batch 256)",
       "AL-LBLP<br>(batch 256)",
       "AL-LBLP<br>(batch 4096)",
-      "LQL<br>(off2on)",
+      "LQL<br>(off2on RL)",
       "TRL<br>(data 250× larger)"
      ],
      "rows": [
